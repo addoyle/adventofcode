@@ -105,3 +105,7 @@ dist
 
 # Don't include inputs
 input.txt
+
+.DS_Store
+.codex
+.claude
