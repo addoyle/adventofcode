@@ -1,7 +1,5 @@
 import { lines } from '../../common.mjs';
 
-let numZeroes = 0;
-
 console.log(
   lines('./input.txt')
     .map(id => Number(id))
