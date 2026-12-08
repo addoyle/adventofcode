@@ -15,7 +15,11 @@ const insts = lines('./input.txt')
       return [
         k,
         () => {
+<<<<<<< HEAD
           const [[ax, ay], [bx, by]] = [a, b].map(l => insts.get(l)());
+=======
+          const [[ax, ay], [bx, by]] = [a, b].map(l => getResolved(l)());
+>>>>>>> 471dd11 (Finished day 7 pt1, started on pt2)
           return [ax + (bx - ax) / 2, ay + (by - ay) / 2];
         }
       ];
@@ -23,13 +27,22 @@ const insts = lines('./input.txt')
 
     const [d, [from]] = v.split(' from ').map(p => p.split(',').map(n => (Number.isNaN(Number(n)) ? n : Number(n))));
     keyRefs.getOrInsert(k, []).push(from);
-    return [
-      k,
-      () =>
-        insts
-          .get(from)()
-          .map((n, i) => n + d[i])
-    ];
+    return [k, () => getResolved(from)().map((n, i) => n + d[i])];
   })
   .reduce((map, [k, v]) => (map.getOrInsert(k, []).push(v), map), new Map());
-console.log(insts.get('SHOVEL')().join(','));
+
+const getResolved = k => {
+  const inst = insts.get(k);
+
+  // Exists and there's only one
+  if (inst && inst.length === 1) {
+    return inst[0];
+  }
+
+  // Search for matching keyref
+  if (inst) {
+    console.log();
+  }
+};
+
+console.log(getResolved('X')().join(','));
