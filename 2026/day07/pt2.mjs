@@ -15,11 +15,7 @@ const insts = lines('./input.txt')
       return [
         k,
         () => {
-<<<<<<< HEAD
-          const [[ax, ay], [bx, by]] = [a, b].map(l => insts.get(l)());
-=======
           const [[ax, ay], [bx, by]] = [a, b].map(l => getResolved(l)());
->>>>>>> 471dd11 (Finished day 7 pt1, started on pt2)
           return [ax + (bx - ax) / 2, ay + (by - ay) / 2];
         }
       ];
