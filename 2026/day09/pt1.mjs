@@ -80,32 +80,32 @@ grid.at(-1).splice(-1, 1, tiles.J);
 grid[0].forEach((tile, x) => {
   const row = grid[0];
   if (tile === tiles['#']) {
-    x >= 0 && (row[x - 1] = tiles['7']);
-    x < row.length - 1 && (row[x + 1] = tiles.F);
+    x >= 0 && (row[x - 1] ??= tiles['7']);
+    x < row.length - 1 && (row[x + 1] ??= tiles.F);
   }
 });
 // Bottom edge
 grid.at(-1).forEach((tile, x) => {
   const row = grid.at(-1);
   if (tile === tiles['#']) {
-    x >= 0 && (row[x - 1] = tiles.J);
-    x < row.length - 1 && (row[x + 1] = tiles.L);
+    x >= 0 && (row[x - 1] ??= tiles.J);
+    x < row.length - 1 && (row[x + 1] ??= tiles.L);
   }
 });
 // Left edge
 grid.forEach((row, y) => {
   const tile = row[0];
   if (tile === tiles['#']) {
-    y >= 0 && (grid[y - 1][0] = tiles.L);
-    y < grid.length - 1 && (grid[y + 1][0] = tiles.F);
+    y >= 0 && (grid[y - 1][0] ??= tiles.L);
+    y < grid.length - 1 && (grid[y + 1][0] ??= tiles.F);
   }
 });
 // Right edge
 grid.forEach((row, y) => {
   const tile = row.at(-1);
   if (tile === tiles['#']) {
-    y >= 0 && grid[y - 1].slice(-1, 1, tiles.J);
-    y < grid.length - 1 && grid[y + 1].slice(-1, 1, tiles['7']);
+    y >= 0 && (grid[y - 1][row.length - 1] ??= tiles.J);
+    y < grid.length - 1 && (grid[y + 1][row.length - 1] ??= tiles['7']);
   }
 });
 
@@ -167,13 +167,9 @@ while (changed) {
   });
 }
 
-const print = () => console.log(grid.map(row => row.map(tile => tile?.label ?? '.').join('')).join('\n'));
-
 console.log(
   grid.reduce(
     (total, row, y) => total + row.reduce((sum, tile, x) => sum + (tile?.time ?? 0) * (1000 * x + y + 1), 0),
     0
   )
 );
-
-print();
